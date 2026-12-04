@@ -60,7 +60,7 @@ Découvrez comment Adobe CX Enterprise Coworker permet de créer un site Adobe C
 
 Regardez la série pour une présentation complète ou relisez les vidéos individuelles pour une partie spécifique du processus.
 
->[!VIDEO](https://video.tv.adobe.com/v/3508992?learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3508994?captions=fre_fr&learn=on)
 
 ## Vidéos connexes
 
