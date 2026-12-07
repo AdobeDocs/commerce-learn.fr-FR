@@ -22,7 +22,7 @@ Un acheteur paie avec une partie en espèces et une partie **[!UICONTROL Store C
 
 ## Vidéo
 
->[!VIDEO](https://video.tv.adobe.com/v/3484087?learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3484101?captions=fre_fr&learn=on)
 
 ## À qui s&#39;adresse cette vidéo ?
 
