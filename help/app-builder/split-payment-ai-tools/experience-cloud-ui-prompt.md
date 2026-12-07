@@ -8,44 +8,42 @@ level: Intermediate
 doc-type: Tutorial
 duration: 192
 jira: KT-20902
-last-substantial-update: 2026-04-27T00:00:00Z
+last-substantial-update: 2026-04-27
 source-git-commit: 63ac13d8c5a97ee81dcdd1f3785a9875aaf2a4db
 workflow-type: tm+mt
-source-wordcount: '496'
+source-wordcount: '497'
 ht-degree: 0%
-
 ---
-
 # PDC de paiement partagé : invite d’IA de l’extension de l’interface utilisateur d’Experience Cloud
 
-Il s’agit de l’étape facultative qui incorpore un panneau d’ordres de paiement fractionnés dans le shell d’administration **[!UICONTROL Adobe Commerce]** (Experience Cloud) à l’aide de la `commerce-checkout-starter-kit` et du modèle de `commerce-backend-ui-1`. Le [tableau de bord de démonstration](./orchestrator-prompt.md) autonome de l’orchestrateur App Builder couvre le même flux d’acceptation et de refus sans intégration Admin Shell.
+Il s’agit de l’étape facultative qui incorpore un panneau d’ordres de paiement partagés dans l’Admin Shell **[!UICONTROL Adobe Commerce]** (Experience Cloud) à l’aide de `commerce-checkout-starter-kit` et du modèle `commerce-backend-ui-1`. Le tableau de bord de démonstration [autonome](./orchestrator-prompt.md) de l’orchestrateur App Builder couvre le même flux d’acceptation et de refus sans intégration Admin Shell.
 
 ## Utiliser cette invite
 
-Copiez tout du **INVITE DÉBUT** au **Fin de l&#39;invite** dans Curseur ou Claude. Exécutez l’invite à partir du répertoire `commerce-checkout-starter-kit/`.
+Copiez tout du **DÉBUT DE L&#39;INVITE** au **Fin de l&#39;invite** dans le curseur ou Claude. Exécutez l’invite à partir du répertoire `commerce-checkout-starter-kit/`.
 
 ## Avant d’exécuter
 
-* Ce chemin d’accès nécessite des informations d’identification **IMS** en plus des valeurs OAuth (voir [Référence des variables d’environnement pour le paiement partagé : référence des variables d’environnement](./env-reference.md) pour les variables de `commerce-checkout-starter-kit`).
-* Terminez [Split Payment POC : invite de l’IA de l’orchestrateur d’App Builder](./orchestrator-prompt.md) tout d’abord si vous souhaitez comparer le même `payment-accept` et `payment-decline` comportement ; l’extension d’interface utilisateur réutilise cette logique avec les noms d’environnement de `COMMERCE_INTEGRATION_*`.
+* Ce chemin d’accès nécessite **des informations d’identification IMS** en plus des valeurs OAuth (voir [Répartir les POC de paiement : référence des variables d’environnement](./env-reference.md) pour les variables `commerce-checkout-starter-kit`).
+* Terminez [la preuve de concept de paiement partagé : invite de l’IA de l’orchestrateur App Builder](./orchestrator-prompt.md) en premier si vous souhaitez comparer le même comportement `payment-accept` et `payment-decline` ; l’extension de l’interface utilisateur réutilise cette logique avec `COMMERCE_INTEGRATION_*` noms d’environnement.
 
 
 ## L’invite
 
-**DÉBUT DE L’INVITE**
+**DÉMARRAGE DE L&#39;INVITE**
 
 
 Vous générez l’extension SDK de l’interface utilisateur d’administration `commerce-backend-ui-1` pour la preuve de concept de paiement partagé. Cette extension incorpore un tableau de bord des ordres de paiement fractionnés dans Adobe Commerce Admin Shell à l’aide des modèles `@adobe/aio-app-dev-toolkit` et `@adobe/commerce-backend-ui-1` du kit de démarrage de passage en caisse Commerce.
 
 **Projet de base :** `commerce-checkout-starter-kit/`
-**Répertoire d’extension :** `commerce-checkout-starter-kit/commerce-backend-ui-1/`
+**Répertoire d&#39;extension :** `commerce-checkout-starter-kit/commerce-backend-ui-1/`
 
 
 ### Ce Que Fournit Cette Extension
 
-1. **Panneau Grille des commandes d’administration** — un élément de menu personnalisé dans Commerce Admin Shell répertoriant les ordres de paiement fractionnés avec `split_cash_status = 'pending'`
-2. **Vue détaillée de la commande** — affiche la répartition des paiements fractionnés (montant en espèces, montant du crédit de la boutique, statut) avec la commande
-3. **Accepter/Refuser les actions** : boutons qui appellent les actions `payment-accept` et `payment-decline` App Builder via OAuth 1.0a.
+1. **Panneau de grille des commandes d’administration** — un élément de menu personnalisé dans Commerce Admin Shell répertoriant les ordres de paiement fractionnés avec `split_cash_status = 'pending'`
+2. **Affichage des détails de la commande** — affiche la répartition des paiements fractionnés (montant en espèces, montant du crédit de la boutique, statut) avec la commande
+3. **Accepter/Refuser les actions** : boutons qui appellent les actions App Builder `payment-accept` et `payment-decline` via OAuth 1.0a
 
 
 ### Structure de fichier à générer
@@ -96,7 +94,7 @@ commerce-checkout-starter-kit/commerce-backend-ui-1/
 
 **`actions/commerce/index.js`** — REST Commerce authentifié IMS
 * Utilise le jeton IMS fourni par le contexte SDK de l’interface utilisateur d’administration pour appeler le REST Commerce.
-* Récupère la liste des commandes avec `split_cash_status` filtre
+* Récupère la liste d’ordres avec le filtre `split_cash_status`
 * Renvoie la liste de commandes au format JSON
 
 **`actions/payment-accept/commerce-client.js`** — Client OAuth 1.0a
@@ -128,8 +126,8 @@ commerce-checkout-starter-kit/commerce-backend-ui-1/
 * Affiche les détails de paiement fractionné pour une seule commande
 * Affichages : montant de trésorerie, montant du crédit de magasin, statut_split_cash_actuel
 
-**`useSplitPaymentOrders.js`** : hook React
-* Récupère les ordres de paiement fractionnés à partir de `actions/commerce/index.js`
+**`useSplitPaymentOrders.js`** — Crochet React
+* Récupère les ordres de paiement fractionnés de `actions/commerce/index.js`
 * Renvoie `{ orders, loading, error, refresh }`
 
 
@@ -141,12 +139,12 @@ Un script ESM Node.js pour tester directement les appels REST Commerce (sans pas
 
 Commandes :
 * `node simulate-split-payment.mjs help` — afficher l&#39;utilisation
-* `node simulate-split-payment.mjs list` — liste des commandes récentes avec données de paiement fractionné
+* `node simulate-split-payment.mjs list` — répertorier les commandes récentes avec des données de paiement fractionnées
 * `node simulate-split-payment.mjs show <orderId>` — afficher les champs de paiement fractionné pour une commande spécifique (entity_id)
-* `node simulate-split-payment.mjs accept <orderId>` — appeler `cash-received` point d&#39;entrée
-* `node simulate-split-payment.mjs decline <orderId>` — appeler `cash-decline` point d&#39;entrée
+* `node simulate-split-payment.mjs accept <orderId>` - point d&#39;entrée de l&#39;appel `cash-received`
+* `node simulate-split-payment.mjs decline <orderId>` - point d&#39;entrée de l&#39;appel `cash-decline`
 
-Lit les informations d’identification depuis `commerce-backend-ui-1/.env.simulation` (copie depuis `.env.simulation.example`).
+Lit les informations d&#39;identification de `commerce-backend-ui-1/.env.simulation` (copie de `.env.simulation.example`).
 
 **`.env.simulation.example`:**
 
@@ -162,10 +160,10 @@ COMMERCE_ACCESS_TOKEN_SECRET=
 ### `ext.config.yaml`
 
 Configurez l’extension avec :
-* Type d’extension `commerce-backend-ui-1`
+* Le type d&#39;extension `commerce-backend-ui-1`
 * Les quatre actions principales (`commerce`, `payment-accept`, `payment-decline`, `registration`)
-* `require-adobe-auth: true` pour toutes les actions, à l’exception de `registration`
-* Liaisons d’entrée depuis l’environnement pour les informations d’identification `COMMERCE_INTEGRATION_*`
+* `require-adobe-auth: true` pour toutes les actions sauf `registration`
+* Liaisons d’entrée de l’environnement pour les informations d’identification `COMMERCE_INTEGRATION_*`
 
 
 ### Après la génération des fichiers

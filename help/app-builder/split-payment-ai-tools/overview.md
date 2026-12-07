@@ -12,16 +12,14 @@ source-git-commit: 63ac13d8c5a97ee81dcdd1f3785a9875aaf2a4db
 workflow-type: tm+mt
 source-wordcount: '572'
 ht-degree: 0%
-
 ---
-
 # Création d’un PDC de paiement partagé : App Builder et outils d’IA
 
 Il s’agit du premier d’une série de tutoriels qui vous présentent l’utilisation du développement assisté par l’IA pour vous aider à créer une preuve de concept de paiement fractionné. Vous travaillez avec Adobe App Builder et Adobe Commerce en mode cloud (PaaS) ou sur site, en passant d’une présentation de cette session aux tutoriels pratiques qui suivent. Attendez-vous à des objectifs, une architecture de haut niveau et une feuille de route pour découvrir tout ce que couvre le reste de la série.
 
 ## Vidéo
 
->[!VIDEO](https://video.tv.adobe.com/v/3483935?captions=fre_fr&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3483933?learn=on)
 
 ## Détails importants
 
@@ -36,8 +34,8 @@ Système de paiement fractionné dans lequel les clients paient en combinant l&#
 
 Le tutoriel présente un cadre de décision délibéré et répétable :
 
-* **Que doit-on garder dans PHP :** tout ce qui s&#39;exécute de manière synchrone dans le cycle de requête de Commerce, ou qui appelle des API internes à Commerce sans surface externe propre
-* **Ce qui passe à App Builder :** tout le reste : traitement des événements, workflow des opérateurs, intégrations externes et outils pour les opérateurs.
+* **Ce qui doit rester dans PHP :** tout ce qui s&#39;exécute de manière synchrone dans le cycle de requête Commerce, ou qui appelle des API internes à Commerce sans surface externe propre
+* **Ce qui se déplace vers App Builder :** tout le reste : traitement des événements, workflow de l’opérateur, intégrations externes et outils pour l’opérateur
 
 Il ne s’agit pas de « tout déplacer vers App Builder ». Il s’agit d’un point de départ pratique et honnête pour les équipes qui doivent commencer la transition sans avoir à la réécrire.
 

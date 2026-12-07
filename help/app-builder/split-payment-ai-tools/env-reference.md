@@ -8,17 +8,15 @@ level: Intermediate
 doc-type: Tutorial
 duration: 115
 jira: KT-20902
-last-substantial-update: 2026-04-27T00:00:00Z
+last-substantial-update: 2026-04-27
 source-git-commit: 63ac13d8c5a97ee81dcdd1f3785a9875aaf2a4db
 workflow-type: tm+mt
 source-wordcount: '243'
 ht-degree: 0%
-
 ---
-
 # PDC de paiement fractionné : référence des variables d’environnement
 
-Les quatre mêmes informations d’identification OAuth Commerce sont utilisées dans chaque composant. Dans **[!UICONTROL Commerce Admin]**, créez une **[!UICONTROL Integration]**, puis réutilisez les quatre valeurs dans chaque fichier `.env` ci-dessous. (Pour connaître les étapes d’activation, voir [Validation de principe du paiement partagé : conditions préalables et configuration de l’environnement](./prerequisites-and-setup.md).)
+Les quatre mêmes informations d’identification OAuth Commerce sont utilisées dans chaque composant. Dans **[!UICONTROL Commerce Admin]**, créez-en un **[!UICONTROL Integration]**, puis réutilisez les quatre valeurs dans chaque fichier `.env` ci-dessous. (Voir [Validation de principe du paiement partagé : conditions préalables et configuration de l’environnement](./prerequisites-and-setup.md) pour les étapes d’activation.)
 
 ## Les quatre informations d’identification OAuth (utilisées partout)
 
@@ -34,7 +32,7 @@ Les quatre mêmes informations d’identification OAuth Commerce sont utilisées
 
 ### `split-payment-orchestrator/.env`
 
-Copiez depuis `.env.example` dans le répertoire de l’orchestrateur. Ne pas valider ce fichier.
+Copiez depuis `.env.example` dans le répertoire de l&#39;orchestrateur. Ne pas valider ce fichier.
 
 ```dotenv
 # Commerce REST base URL — no trailing slash
@@ -65,7 +63,7 @@ DEMO_UI_BASE_URL=
 
 ### `commerce-checkout-starter-kit/.env`
 
-Ce composant utilise deux ensembles d’informations d’identification : IMS pour la liste de commandes avec le SDK de l’interface utilisateur **[!UICONTROL Admin]** et OAuth 1.0a pour les actions d’acceptation et de refus.
+Ce composant utilise deux ensembles d’informations d’identification : IMS pour la liste de commande avec le SDK de l’interface utilisateur **[!UICONTROL Admin]** et OAuth 1.0a pour les actions d’acceptation et de refus.
 
 ```dotenv
 # IMS — used by CustomMenu/commerce-rest-api to list orders
@@ -105,13 +103,13 @@ COMMERCE_ACCESS_TOKEN_SECRET=
 
 ## Remarques
 
-**`PAYMENT_THRESHOLD`** — Doit correspondre à `split_payment/general/threshold` dans **[!UICONTROL Commerce]** configuration du système. Les deux côtés prennent par défaut la valeur `100` si la valeur est manquante, n’est pas numérique ou est inférieure ou égale à `0`. Si vous modifiez le seuil dans **[!UICONTROL Commerce]**, mettez à jour le `.env` App Builder pour qu’il corresponde.
+**`PAYMENT_THRESHOLD`** — Doit correspondre à `split_payment/general/threshold` dans la configuration système **[!UICONTROL Commerce]**. Les deux côtés sont définis sur `100` si la valeur est manquante, n’est pas numérique ou est inférieure ou égale à `0`. Si vous modifiez le seuil dans **[!UICONTROL Commerce]**, mettez à jour l’App Builder `.env` pour qu’il corresponde.
 
 **`DEMO_UI_SECRET`** — Facultatif mais recommandé pour tout déploiement qui n&#39;est pas localhost. Toute personne disposant de l’URL du tableau de bord peut répertorier les commandes et exécuter les commandes accepter et refuser si ce champ est vide. Pour un véritable environnement d’évaluation, définissez un secret partagé.
 
-**`COMMERCE_BASE_URL`** — N&#39;incluez jamais de barre oblique. Le client REST Commerce ajoute automatiquement des `/rest/V1/`.
+**`COMMERCE_BASE_URL`** — N&#39;incluez jamais de barre oblique. Le client REST Commerce ajoute automatiquement `/rest/V1/`.
 
-**`AIO_CLI_ENV`** — Définissez sur `stage` pour l&#39;espace de travail **[!UICONTROL Stage]**. Remplacez par `prod` lors du déploiement sur **[!UICONTROL Production]**.
+**`AIO_CLI_ENV`** — Défini sur `stage` pour l’espace de travail **[!UICONTROL Stage]**. Remplacez par `prod` lors du déploiement sur **[!UICONTROL Production]**.
 
 
 {{$include /help/_includes/split-payment-ai-tools-related-links.md}}

@@ -8,57 +8,55 @@ level: Intermediate
 doc-type: Tutorial
 duration: 480
 jira: KT-20902
-last-substantial-update: 2026-04-30T00:00:00Z
+last-substantial-update: 2026-04-30
 source-git-commit: 27811c05f066c95a60ac309472d6488295fb2c96
 workflow-type: tm+mt
 source-wordcount: '1150'
 ht-degree: 0%
-
 ---
-
 # Guide de mise en œuvre étape par étape de la PDC de paiement fractionné
 
-Cette page présente la liste de contrôle de l’implémentation. Cela suppose que vous avez déjà visionné la [présentation](./overview.md) et la [démonstration complète](./full-demo.md) et que votre site Commerce et votre projet App Builder sont tous deux prêts. Les pages de tutoriel individuelles contiennent des détails complets sur chaque sujet ci-dessous : utilisez cette page pour savoir ce que vous devez faire et dans quel ordre.
+Cette page présente la liste de contrôle de l’implémentation. Cela suppose que vous avez déjà regardé la [présentation](./overview.md) et la [démonstration complète](./full-demo.md), et que votre site Commerce et votre projet App Builder sont tous deux prêts. Les pages de tutoriel individuelles contiennent des détails complets sur chaque sujet ci-dessous : utilisez cette page pour savoir ce que vous devez faire et dans quel ordre.
 
 ## Avant de commencer
 
-Confirmez tous les éléments suivants avant d’exécuter une invite ou une commande. La page [&#x200B; Conditions préalables et configuration &#x200B;](./prerequisites-and-setup.md) couvre chaque élément en détail.
+Confirmez tous les éléments suivants avant d’exécuter une invite ou une commande. La page [conditions préalables et configuration](./prerequisites-and-setup.md) couvre chaque élément en détail.
 
-**côté**
+**côté Commerce**
 
-* [ ] Adobe Commerce 2.4.5 ou une version ultérieure
-* [ ] les événements d’E/S activés et déployés (Commerce Cloud uniquement — nécessite des `ENABLE_EVENTING: true` dans `.magento.env.yaml`)
-* [ ] **Contre remboursement** activé dans Admin avec son titre défini exactement sur `Cash`
-* [ Crédit de la boutique ] activé dans l’administrateur
-* [ ] client Test a un crédit de magasin d’au moins 50 $
-* [ ] intégration Commerce a été créée, activée et les quatre valeurs OAuth ont été enregistrées en toute sécurité
+* [ ] Adobe Commerce 2.4.5 ou version ultérieure
+* [ Activation et déploiement des événements d’E/S ] (Commerce Cloud uniquement — nécessite `ENABLE_EVENTING: true` dans `.magento.env.yaml`)
+* [ ] **Cash on Delivery** activé dans Admin avec son titre défini exactement sur `Cash`
+* [ ] crédit de magasin activé dans l’administrateur
+* [ ] Le client du test a au moins 50 $ de crédit en magasin
+* [ ] L’intégration de Commerce a été créée, activée et les quatre valeurs OAuth ont été enregistrées en toute sécurité
 
-**côté**
+**côté App Builder**
 
 * [ ] projet App Builder existe dans Adobe Developer Console
-* [ ] service Adobe I/O Events ajouté à l’espace de travail
-* [ ] Commerce connecté en tant que fournisseur d’événements
-* [ ] `aio login` terminé ; corriger l’espace de travail sélectionné avec `aio app use`
-* [ ] Node.js 18 ou version ultérieure installé ; `aio` l’interface en ligne de commande installée (`npm install -g @adobe/aio-cli`)
+* [ Service Adobe I/O Events ] ajouté à l’espace de travail
+* [ ] Commerce connecté en tant que fournisseur d’événement
+* [ ] `aio login` terminé ; espace de travail sélectionné avec `aio app use` correct
+* [ ] Node.js 18 ou version ultérieure installé ; `aio` CLI installé (`npm install -g @adobe/aio-cli`)
 
 S&#39;il manque quelque chose au-dessus, arrêtez-vous ici et terminez-le d&#39;abord.
 
 ## Phase 1 : création du module Commerce
 
-**Fonction :** génère le module PHP `Client_SplitPayment` qui gère l’interface utilisateur de passage en caisse, l’application de crédit de magasin, les points d’entrée REST et l’abonnement à l’événement I/O. Il s’agit de l’adaptateur fin in-Commerce : tous les workflows de l’opérateur restent dans App Builder.
+**Fonction :** génère le module PHP `Client_SplitPayment` qui gère l’interface utilisateur de passage en caisse, l’application de crédit de magasin, les points d’entrée REST et l’abonnement à l’événement d’E/S. Il s’agit de l’adaptateur fin in-Commerce : tous les workflows de l’opérateur restent dans App Builder.
 
 ### Étape 1.1 — Personnaliser l&#39;invite pour votre projet
 
-Ouvrez la page d’invite d’IA du module Commerce [&#128279;](./commerce-module-prompt.md) et notez les points suivants avant de copier l’invite :
+Ouvrez la page [Invite d’IA du module Commerce](./commerce-module-prompt.md) et notez les points suivants avant de copier l’invite :
 
-* Remplacez `Client` par le nom réel du fournisseur à l’invite
-* Remplacez `SplitPayment` si vous souhaitez un autre nom de module
+* Remplacez `Client` par le nom réel de votre fournisseur dans l’invite
+* Remplacez `SplitPayment` si vous souhaitez un nom de module différent
 * Si votre thème n’est pas Luma, il se peut que le chemin d’injection `LayoutProcessorPlugin` et les mappages RequireJS doivent être ajustés
-* Si votre méthode d&#39;encaissement à la livraison utilise un code autre que `cashondelivery`, mettez à jour `payment-method-helper.js`
+* Si votre méthode d&#39;envoi contre remboursement utilise un code autre que `cashondelivery`, mettez à jour `payment-method-helper.js`
 
 ### Étape 1.2 — Exécuter l&#39;invite
 
-Copiez l&#39;invite complète de **INVITE DÉBUT** à **Fin de l&#39;invite** et collez-la dans Cursor (avec Claude) ou directement dans Claude. Exécutez-le à partir de la racine de votre projet Commerce afin que l’IA puisse créer des fichiers sous `app/code/`.
+Copiez l&#39;invite complète de **DÉMARRAGE DE L&#39;INVITE** vers **Fin de l&#39;invite** et collez-la dans Cursor (avec Claude) ou directement dans Claude. Exécutez-le à partir de la racine de votre projet Commerce afin que l’IA puisse créer des fichiers sous `app/code/`.
 
 ### Étape 1.3 — Activer et installer le module
 
@@ -84,15 +82,15 @@ mysql -u <user> -p <dbname> -e "DESCRIBE sales_order;" | grep split
 
 Vous devriez voir cinq colonnes : `split_store_credit_amount`, `split_cash_amount`, `split_cash_status`, `split_sc_invoice_id` et `split_cash_invoice_id`.
 
-Vérifiez ensuite dans un navigateur que les champs de paiement fractionné s&#39;affichent lors du passage en caisse lorsqu&#39;un client connecté avec un crédit de magasin sélectionne **Trésorerie** comme mode de paiement.
+Vérifiez ensuite dans un navigateur que les champs de paiement fractionné apparaissent lors du passage en caisse lorsqu&#39;un client connecté avec un crédit de magasin sélectionne **Cash** comme mode de paiement.
 
 ## Phase 2 - Configurer les variables d’environnement
 
 **Fonction :** prépare les fichiers d’informations d’identification utilisés par l’orchestrateur App Builder, le script de simulation et (éventuellement) l’extension de l’interface utilisateur Experience Cloud. Les quatre mêmes valeurs OAuth de votre intégration Commerce sont utilisées dans chaque fichier `.env`.
 
-Reportez-vous à la [référence des variables d’environnement](./env-reference.md) pour la liste complète des variables par composant.
+Consultez la [référence des variables d’environnement](./env-reference.md) pour obtenir la liste complète des variables par composant.
 
-### Étape 2.1 — Créer le `.env` de l&#39;orchestrateur
+### Étape 2.1 — Créer l&#39;orchestrateur `.env`
 
 Dans votre répertoire `split-payment-orchestrator/` :
 
@@ -109,10 +107,10 @@ Renseignez chaque valeur :
 | `COMMERCE_CONSUMER_SECRET` | Identique : affiché uniquement lors de l’activation |
 | `COMMERCE_ACCESS_TOKEN` | Identique |
 | `COMMERCE_ACCESS_TOKEN_SECRET` | Identique |
-| `PAYMENT_THRESHOLD` | Doit correspondre à `split_payment/general/threshold` dans Commerce (valeur par défaut : `100`). |
-| `DEMO_UI_SECRET` | Facultatif — si défini, obligatoire comme `?secret=` dans l&#39;URL du tableau de bord |
+| `PAYMENT_THRESHOLD` | Doit correspondre à `split_payment/general/threshold` dans Commerce (par défaut : `100`) |
+| `DEMO_UI_SECRET` | Facultatif — si défini, obligatoire en tant que `?secret=` dans l&#39;URL du tableau de bord |
 
-### Etape 2.2 — Créer le script de simulation `.env`
+### Étape 2.2 — Créer le script de simulation `.env`
 
 ```bash
 cp commerce-backend-ui-1/.env.simulation.example commerce-backend-ui-1/.env.simulation
@@ -122,11 +120,11 @@ Renseignez `COMMERCE_BASE_URL` et les quatre valeurs OAuth (mêmes informations 
 
 ## Phase 3 : création de l’orchestrateur App Builder
 
-**Fonction :** génère le projet App Builder `split-payment-orchestrator` : le consommateur d’événement d’E/S `payment-orchestrator`, les actions web `payment-accept` et `payment-decline`, et l’interface utilisateur de l’opérateur `demo-dashboard`.
+**Rôle :** génère le projet App Builder `split-payment-orchestrator` : le consommateur d’événement d’E/S `payment-orchestrator`, les actions web `payment-accept` et `payment-decline` et l’interface utilisateur de l’opérateur `demo-dashboard`.
 
 ### Étape 3.1 — Exécuter l&#39;invite de l&#39;orchestrateur
 
-Ouvrez la page [Invite de l’IA de l’orchestrateur d’](./orchestrator-prompt.md). Copiez l’invite complète et exécutez-la à partir du répertoire `split-payment-orchestrator/` .
+Ouvrez la page [Invite d’IA de l’orchestrateur App Builder](./orchestrator-prompt.md). Copiez l’invite complète et exécutez-la à partir du répertoire `split-payment-orchestrator/`.
 
 ### Étape 3.2 — Installation des dépendances et déploiement
 
@@ -137,7 +135,7 @@ npm install
 aio app deploy
 ```
 
-Après le déploiement, `aio app deploy` imprime les URL d’action. Notez l’URL `demo-dashboard` ; vous en avez besoin à la phase 4.
+Après le déploiement, `aio app deploy` imprime les URL d’action. Notez l’URL `demo-dashboard` : vous en avez besoin lors de la phase 4.
 
 ### Étape 3.3 — Confirmer l&#39;inscription à l&#39;événement
 
@@ -145,7 +143,7 @@ Dans Adobe Developer Console, ouvrez l’espace de travail de votre projet App B
 
 ## Phase 4 — Tester le flux complet
 
-Suivez les étapes de vérification dans l’ordre. Le [guide de test et de vérification](./testing-and-verification.md) contient les commandes de curl complètes, l’utilisation du script de simulation et une référence de dépannage pour chaque étape ci-dessous.
+Suivez les étapes de vérification dans l’ordre. Le [guide de test et de vérification](./testing-and-verification.md) contient les commandes de curl complètes, l&#39;utilisation du script de simulation et une référence de dépannage pour chaque étape ci-dessous.
 
 ### Étape 4.1 — Vérifier que les points d’entrée REST sont routables
 
@@ -158,13 +156,13 @@ curl -X POST https://your-store.example.com/rest/V1/split-payment/orders/1/cash-
 
 1. Connectez-vous au storefront en tant que client de test (celui avec le crédit du magasin).
 2. Ajouter un produit au panier avec un total inférieur à 100 $ après expédition et taxe
-3. À l’étape de paiement, sélectionnez **Trésorerie**
+3. À l’étape de paiement, sélectionnez **Espèces**
 4. Confirmez que les champs de paiement fractionné s&#39;affichent : solde affiché, espèces pré-remplies, crédit en magasin à 0 $
 5. Réduisez le montant en espèces et vérifiez que la partie crédit de magasin est correctement mise à jour
 
 ### Étape 4.3 — Tester la protection du seuil
 
-Ajoutez des produits totalisant plus de 100 $, passez en caisse, sélectionnez Argent et tentez de passer la commande. Le `"Payment could not be processed. Please try again or contact support."` d’erreur doit apparaître.
+Ajoutez des produits totalisant plus de 100 $, passez en caisse, sélectionnez Argent et tentez de passer la commande. L&#39;erreur `"Payment could not be processed. Please try again or contact support."` doit apparaître.
 
 ### Étape 4.4 — Émettre un ordre de paiement fractionné de test
 
@@ -172,10 +170,10 @@ Créez un panier de moins de 100 $, saisissez un fractionnement de crédit au co
 
 * Le statut de la commande est `pending_payment`
 * Deux commentaires d’App Builder sont visibles sur la commande :
-   1. `"Cash payment of $X.XX pending. Awaiting admin confirmation."`
-   2. `"Split payment orchestration completed. Order awaiting cash confirmation."`
+  1. `"Cash payment of $X.XX pending. Awaiting admin confirmation."`
+  2. `"Split payment orchestration completed. Order awaiting cash confirmation."`
 
-Si aucun commentaire App Builder n’apparaît, consultez les journaux avec `aio app logs` avant de continuer.
+Si aucun commentaire App Builder n’apparaît, vérifiez les journaux avec `aio app logs` avant de continuer.
 
 ### Étape 4.5 — Acceptation du test via le script de simulation
 
@@ -209,20 +207,20 @@ Confirmez que le statut de la commande est `canceled` et que `split_cash_status`
 Ouvrez l’URL du tableau de bord à partir de l’étape 3.2. Avec une commande en attente dans le système :
 
 1. Confirmer que l’ordre apparaît dans la liste en attente
-2. Cliquez sur **Accepter** et confirmez que l’ordre passe à `processing` dans Commerce
-3. Passez une nouvelle commande, revenez au tableau de bord, puis cliquez sur **Refuser** — confirmer l&#39;annulation
+2. Cliquez sur **Accepter** et confirmez le déplacement de la commande vers `processing` dans Commerce
+3. Effectuez une nouvelle commande, revenez au tableau de bord, puis cliquez sur **Refuser** — confirmer l&#39;annulation
 
-## Phase 5 (facultatif) : ajoutez l’extension de l’interface utilisateur d’Experience Cloud
+## Phase 5 (facultatif) : ajout de l’extension d’interface utilisateur Experience Cloud
 
-Cette phase incorpore le tableau de bord de l’opérateur dans le shell d’administration Commerce au lieu d’utiliser le `demo-dashboard` autonome. Passez cette phase si le tableau de bord autonome répond à vos besoins.
+Cette phase incorpore le tableau de bord de l’opérateur dans le shell d’administration Commerce au lieu d’utiliser l’instance `demo-dashboard` autonome. Passez cette phase si le tableau de bord autonome répond à vos besoins.
 
 ### Étape 5.1 — Revoir les prérequis
 
-L’extension d’interface utilisateur Experience Cloud requiert des informations d’identification IMS en plus des valeurs d’intégration OAuth. Lisez la page [Invite de l’IA de l’extension de l’interface utilisateur d’](./experience-cloud-ui-prompt.md) avant d’exécuter l’invite, en prêtant attention à la `OAUTH_CLIENT_ID` et aux variables IMS associées.
+L’extension d’interface utilisateur Experience Cloud requiert des informations d’identification IMS en plus des valeurs d’intégration OAuth. Lisez la page [Invite de l’IA de l’extension de l’interface utilisateur d’Experience Cloud](./experience-cloud-ui-prompt.md) avant d’exécuter l’invite, en prêtant attention à `OAUTH_CLIENT_ID` et aux variables IMS associées.
 
 ### Étape 5.2 — Exécuter l’invite d’extension de l’interface utilisateur
 
-Copiez l’invite complète depuis **INVITE DE DÉBUT** vers **Fin de l’invite** et exécutez-la à partir du répertoire `commerce-checkout-starter-kit/`.
+Copiez l’invite complète de **DÉMARRAGE DE L’INVITE** dans **Fin de l’invite** et exécutez-la à partir du répertoire `commerce-checkout-starter-kit/`.
 
 ### Étape 5.3 — Déploiement
 
@@ -238,13 +236,13 @@ aio app deploy
 
 | Symptôme | Première chose à vérifier |
 |---|---|
-| Les champs de paiement fractionné n&#39;apparaissent pas lors du passage en caisse | Erreurs RequireJS dans la console du navigateur ; s’exécute également `bin/magento cache:flush` |
-| `"Payment could not be processed"` à la commande | `PlaceOrderPlugin` ou `BalanceManagementInterface` — ajout d&#39;une journalisation de débogage temporaire dans `PlaceOrderPlugin` |
+| Les champs de paiement fractionné n&#39;apparaissent pas lors du passage en caisse | Erreurs RequireJS dans la console du navigateur ; exécutez également `bin/magento cache:flush` |
+| `"Payment could not be processed"` à la commande | `PlaceOrderPlugin` ou `BalanceManagementInterface` — ajouter la journalisation temporaire du débogage dans `PlaceOrderPlugin` |
 | Aucun commentaire App Builder sur la commande | Exécutez `aio app logs` pour voir si l’événement s’est déclenché et ce que l’action a renvoyé |
 | `403` à partir de Commerce REST dans App Builder | Fastly IP - placée sur la liste autorisée en route : testez d’abord le script de simulation ; si cela fonctionne, le problème est le blocage des adresses IP en sortie |
-| `"The signature is invalid"` depuis Commerce | Confirmez `COMMERCE_BASE_URL` n’a pas de barre oblique ; confirmez que l’intégration est activée |
-| Les commandes n’apparaissent pas dans le tableau de bord de démonstration | Vérifiez que `extension_attributes.split_cash_status` apparaît dans une réponse `GET /rest/V1/orders` directe |
+| `"The signature is invalid"` depuis Commerce | Confirmer que `COMMERCE_BASE_URL` n’a pas de barre oblique ; confirmer que l’intégration est activée |
+| Les commandes n’apparaissent pas dans le tableau de bord de démonstration | Vérifiez que `extension_attributes.split_cash_status` apparaît dans une réponse directe `GET /rest/V1/orders` |
 
-Pour obtenir des informations complètes sur le dépannage, consultez le guide [test et vérification](./testing-and-verification.md#common-issues-and-fixes).
+Pour obtenir des détails complets sur le dépannage, consultez le [guide de test et de vérification](./testing-and-verification.md#common-issues-and-fixes).
 
 {{$include /help/_includes/split-payment-ai-tools-related-links.md}}
