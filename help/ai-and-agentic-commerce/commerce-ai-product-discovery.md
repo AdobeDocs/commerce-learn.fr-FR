@@ -63,4 +63,4 @@ ht-degree: 0%
 
 ## Ressources supplémentaires
 
-Pour en savoir plus sur la manière d’améliorer la façon dont les agents d’IA accèdent aux produits, les comprennent et les associent aux intentions d’achat, consultez le [Guide de découverte de produits d’IA](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/guide-overview).
+Pour en savoir plus sur la manière d’améliorer la façon dont les agents d’IA accèdent aux produits, les comprennent et les associent aux intentions d’achat, consultez le [Guide de découverte de produits d’IA](https://experienceleague.adobe.com/fr/docs/commerce-admin/ai-product-discovery/guide-overview).

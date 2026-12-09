@@ -60,4 +60,4 @@ Cette vidéo illustre l’intégration entre Adobe Brand Visibility et Adobe Com
 
 ## Ressources supplémentaires
 
-Pour en savoir plus sur la connexion de votre catalogue commercial à Adobe Brand Visibility, consultez le [guide d’intégration des catalogues commerciaux à Adobe Brand Visibility](https://experienceleague.adobe.com/en/docs/commerce/abv-integration/overview).
+Pour en savoir plus sur la connexion de votre catalogue commercial à Adobe Brand Visibility, consultez le [guide d’intégration des catalogues commerciaux à Adobe Brand Visibility](https://experienceleague.adobe.com/fr/docs/commerce/abv-integration/overview).
