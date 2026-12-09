@@ -2,20 +2,19 @@
 user-guide-title: Vidéos et tutoriels sur l’IA et les Commerce Agentic
 user-guide-description: Découvrez les fonctionnalités de l’IA et du commerce électronique dans Adobe Commerce au moyen de vidéos et de tutoriels.
 breadcrumb-title: COMMERCE sur l’IA et les agences
-source-git-commit: 7d59ca483f8200ee622280aa628fd4cdf3bf233b
+source-git-commit: d8b4bdbb7e1a3ca586498879d3dcfd51ff709cb6
 workflow-type: tm+mt
-source-wordcount: '81'
-ht-degree: 2%
+source-wordcount: '80'
+ht-degree: 1%
 ---
 
 # COMMERCE sur l’IA et les agences {#ai-and-agentic-commerce}
 
-+ COMMERCE MCP {#commerce-mcp}
-  + [Vue d’ensemble](./commerce-mcp-overview.md)
 + [Recherche Sémantique](./semantic-search.md)
 + Commerce de l’agence {#agentic-commerce}
   + [Découverte de produits](./commerce-ai-product-discovery.md)
   + [Découverte de produits par IA pour les plateformes commerciales tierces](./commerce-ai-product-discovery-third-party-platforms.md)
+  + [MCP de l’acheteur](./commerce-mcp-overview.md)
   + [Création d’agent](./agentic-authoring.md)
   + [Développement des agences](./agentic-development.md)
 

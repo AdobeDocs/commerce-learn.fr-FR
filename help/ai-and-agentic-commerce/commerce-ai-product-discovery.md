@@ -31,9 +31,9 @@ topic_v2:
 subfeature_v2:
   - id: 3c398179-d35a-51ba-b317-6c5b95feef5e
     internal-label: Logs
-source-git-commit: 7d59ca483f8200ee622280aa628fd4cdf3bf233b
+source-git-commit: d8b4bdbb7e1a3ca586498879d3dcfd51ff709cb6
 workflow-type: tm+mt
-source-wordcount: '237'
+source-wordcount: '274'
 ht-degree: 0%
 ---
 # Découverte de produits Commerce AI
@@ -61,3 +61,6 @@ ht-degree: 0%
 
 >[!VIDEO](https://video.tv.adobe.com/v/3492325?captions=fre_fr)
 
+## Ressources supplémentaires
+
+Pour en savoir plus sur la manière d’améliorer la façon dont les agents d’IA accèdent aux produits, les comprennent et les associent aux intentions d’achat, consultez le [Guide de découverte de produits d’IA](https://experienceleague.adobe.com/fr/docs/commerce-admin/ai-product-discovery/guide-overview).
