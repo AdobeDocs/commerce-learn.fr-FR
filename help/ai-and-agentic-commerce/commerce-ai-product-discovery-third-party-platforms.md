@@ -16,9 +16,9 @@ role_v2:
 level_v2:
   - id: e8ccd51f-da0d-4e3b-939b-e30d5ebb1ea5
     internal-label: Beginner
-source-git-commit: 7d59ca483f8200ee622280aa628fd4cdf3bf233b
+source-git-commit: bd84d6fbf7f409e9e02b6e3a343d9fd7d7b7d101
 workflow-type: tm+mt
-source-wordcount: '385'
+source-wordcount: '419'
 ht-degree: 0%
 ---
 
@@ -57,3 +57,7 @@ Cette vidéo illustre l’intégration entre Adobe Brand Visibility et Adobe Com
 * Synchronisation du contenu produit enrichi avec Salesforce Commerce Cloud et affichage de l’expérience storefront mise à jour
 
 >[!VIDEO](https://video.tv.adobe.com/v/3509183)
+
+## Ressources supplémentaires
+
+Pour en savoir plus sur la connexion de votre catalogue commercial à Adobe Brand Visibility, consultez le [guide d’intégration des catalogues commerciaux à Adobe Brand Visibility](https://experienceleague.adobe.com/en/docs/commerce/abv-integration/overview).
