@@ -56,7 +56,7 @@ Cette vidéo illustre l’intégration entre Adobe Brand Visibility et Adobe Com
 * Génération de noms et de descriptions de produits axés sur les acheteurs via l’enrichissement du catalogue
 * Synchronisation du contenu produit enrichi avec Salesforce Commerce Cloud et affichage de l’expérience storefront mise à jour
 
->[!VIDEO](https://video.tv.adobe.com/v/3509183)
+>[!VIDEO](https://video.tv.adobe.com/v/3509185?captions=fre_fr)
 
 ## Ressources supplémentaires
 
