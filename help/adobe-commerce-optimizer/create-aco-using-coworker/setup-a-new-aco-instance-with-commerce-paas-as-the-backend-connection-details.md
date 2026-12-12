@@ -61,7 +61,7 @@ Découvrez comment utiliser Adobe CX Enterprise Coworker pour localiser les dét
 
 Cette session rassemble uniquement les détails de la connexion. Conservez ces valeurs pour les tâches de configuration ultérieurement dans la série.
 
->[!VIDEO](https://video.tv.adobe.com/v/3510344)
+>[!VIDEO](https://video.tv.adobe.com/v/3510346?captions=fre_fr)
 
 ## Vidéos connexes
 

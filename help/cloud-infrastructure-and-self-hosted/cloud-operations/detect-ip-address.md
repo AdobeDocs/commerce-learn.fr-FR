@@ -50,7 +50,7 @@ Découvrez comment détecter des adresses IP pour différents environnements dan
 
 * Découvrez comment découvrir l’adresse IP de n’importe quel environnement dans Adobe Commerce Cloud.
 
->[!VIDEO](https://video.tv.adobe.com/v/3457493?learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3510218?captions=fre_fr&learn=on)
 
 ## Commande pour obtenir l&#39;adresse IP
 

@@ -36,7 +36,7 @@ Découvrez les conditions préalables à vérifier avant d’utiliser Adobe CX E
 
 Cette session vérifie uniquement les conditions préalables. La session suivante porte sur la collecte des détails de connexion.
 
->[!VIDEO](https://video.tv.adobe.com/v/3509223)
+>[!VIDEO](https://video.tv.adobe.com/v/3509225?captions=fre_fr)
 
 ## Vidéos connexes
 
