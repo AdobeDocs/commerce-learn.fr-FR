@@ -4,9 +4,9 @@ user-guide-description: Découvrez Adobe Commerce et Magento Open Source par 
 breadcrumb-title: Vidéos et tutoriels
 auto-video-transcripts: true
 author: Russell A.
-source-git-commit: 784cb93358e13c078cb3b29ebcf723c2cc0e10d6
+source-git-commit: aa3af37f6618c7f3abab55422541b56ea6cd8ce8
 workflow-type: tm+mt
-source-wordcount: '1168'
+source-wordcount: '1176'
 ht-degree: 2%
 ---
 
@@ -49,6 +49,7 @@ ht-degree: 2%
   + [Conditions préalables pour un site Commerce Optimizer avec PaaS](../adobe-commerce-optimizer/create-aco-using-coworker/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-prerequisites.md)
   + [Détails de connexion pour Commerce Optimizer avec PaaS](../adobe-commerce-optimizer/create-aco-using-coworker/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-connection-details.md)
   + [Installation du connecteur Commerce Optimizer et vérification de la synchronisation](../adobe-commerce-optimizer/create-aco-using-coworker/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-commerce-connector-install-enable-integration-and-initial-sync-and-verify-the-sync.md)
+  + [Préparation d’un storefront Edge Delivery pour Commerce Optimizer](../adobe-commerce-optimizer/create-aco-using-coworker/setup-a-new-aco-instance-with-commerce-paas-as-the-backend-preparation-for-the-edge-delivery-storefront.md)
   + [Gestion des instances Adobe Commerce Optimizer](../adobe-commerce-optimizer/managing-instances.md)
   + [Ingérer des données d’exemple](../adobe-commerce-optimizer/ingest-sample-data.md)
   + [Première requête à l’aide de GraphQL](../adobe-commerce-optimizer/first-query.md)
