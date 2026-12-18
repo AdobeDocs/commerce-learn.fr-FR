@@ -5,31 +5,29 @@ description: description du guide
 seo-description: seo-description
 source-git-commit: 505de9cb6be2624984b0d6adf3ec28960d07978c
 workflow-type: tm+mt
-source-wordcount: '105'
+source-wordcount: '128'
 ht-degree: 0%
-
 ---
 
+# Vue d’ensemble {#overview}
 
-# Présentation {#overview}
-
-Présentation de la phrase 1 à 2 du produit sur lequel se concentre ce guide d’utilisation. Ce guide de l’utilisateur contient des vidéos et des tutoriels sur les nombreuses fonctionnalités de *xyz*.
+Aperçu en 1 à 2 phrases du produit sur lequel se concentre ce guide d’utilisation. Ce guide d&#39;utilisation contient des vidéos et des tutoriels sur les nombreuses fonctionnalités de *xyz*.
 
 ## Nouveautés
 
 * **[Une nouvelle fonctionnalité vidéo (vidéo)](README.md)**
   <br>
-  *Apprenez-en plus sur cette nouvelle fonctionnalité cool.*
+  *Découvrez cette nouvelle fonctionnalité intéressante.*
 
 * **[Une nouvelle fonctionnalité vidéo (vidéo)](README.md)**
   <br>
-  *Apprenez-en plus sur cette nouvelle fonctionnalité cool.*
+  *Découvrez cette nouvelle fonctionnalité intéressante.*
 
 * **[Un nouvel article (article)](README.md)**
   <br>
-  *Cliquez ici pour en savoir plus sur feature xyz !*
+  *Cliquez ici pour en savoir plus sur la fonctionnalité xyz !*
 
-## Sélections du personnel
+## Choix du personnel
 
 <table>
 <tr>
@@ -77,6 +75,6 @@ Présentation de la phrase 1 à 2 du produit sur lequel se concentre ce guide d�
 
 ## Ressources supplémentaires
 
-* [#1 de ressources](README.md)
-* [#2 de ressources](README.md)
-* [#3 de ressources](README.md)
+* [#1 des ressources](README.md)
+* [#2 des ressources](README.md)
+* [#3 des ressources](README.md)
