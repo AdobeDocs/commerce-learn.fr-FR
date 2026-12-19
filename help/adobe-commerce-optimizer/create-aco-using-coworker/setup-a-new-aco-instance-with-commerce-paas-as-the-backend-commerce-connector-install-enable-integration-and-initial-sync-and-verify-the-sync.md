@@ -65,4 +65,4 @@ Gardez les informations d’identification d’API privées, en particulier le s
 
 Une fois le connecteur installé et la synchronisation du catalogue vérifiée, revenez à Coworker pour passer à l’étape suivante de la mise en œuvre.
 
->[!VIDEO](https://video.tv.adobe.com/v/3510539?learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3510541?captions=fre_fr&learn=on)
